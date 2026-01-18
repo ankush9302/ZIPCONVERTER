@@ -1,0 +1,13 @@
+# robots.txt for ZipConverter
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /temp/
+Disallow: /uploads/
+
+# Sitemap location
+Sitemap: https://yourwebsite.com/sitemap.xml
+
+# Crawl delay (optional - adjust based on server capacity)
+Crawl-delay: 1

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+ARCHITECTURE_FLOW.md 
+CHANGELOG.md
+ENGINEERING_DEEP_DIVE.md 
+FEEDBACK_FEATURE.md 
+FEEDBACK_SETUP.md 
+QUICK_START.md 
+SUMMARY.md 
+TESTING_GUIDE.md 
+.env.local
+.env.production
+
+# Uploads and temporary files
+uploads/
+temp/
+*.zip
+
+# Test files
+test-files/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
