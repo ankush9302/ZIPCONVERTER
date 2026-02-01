@@ -1,0 +1,38 @@
+# Node modules
+node_modules
+npm-debug.log
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Git
+.git
+.gitignore
+
+# Documentation (optional - include in production)
+*.md
+!README.md
+
+# Test files
+test-files
+
+# Uploads and temp
+uploads
+temp
+*.zip
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log

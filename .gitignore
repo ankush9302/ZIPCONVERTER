@@ -15,6 +15,7 @@ SUMMARY.md
 TESTING_GUIDE.md 
 .env.local
 .env.production
+*.md
 
 # Uploads and temporary files
 uploads/

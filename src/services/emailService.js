@@ -15,6 +15,16 @@ class EmailService {
     logger.separator('📧 EMAIL SERVICE INITIALIZATION');
 
     try {
+      // Check if credentials are configured
+      if (!config.email.user || !config.email.password) {
+        logger.warning('⚠️ Email credentials not configured', {
+          hasUser: !!config.email.user,
+          hasPassword: !!config.email.password,
+          note: 'Please configure EMAIL_USER and EMAIL_PASSWORD in .env file'
+        });
+        return;
+      }
+
       // Create transporter
       this.transporter = nodemailer.createTransport({
         service: 'gmail',
@@ -27,6 +37,8 @@ class EmailService {
       logger.success('✅ Email transporter created', {
         service: 'gmail',
         user: config.email.user,
+        userMasked: config.email.user.replace(/(.{3})(.*)(@.*)/, '$1***$3'),
+        passwordConfigured: config.email.password.length > 0,
         recipient: config.email.recipient
       });
 
@@ -34,7 +46,8 @@ class EmailService {
       this.verifyConnection();
     } catch (error) {
       logger.error('❌ Failed to create email transporter', {
-        error: error.message
+        error: error.message,
+        stack: error.stack
       });
     }
   }
@@ -48,11 +61,15 @@ class EmailService {
       logger.success('✅ Email connection verified', {
         message: 'SMTP connection is ready'
       });
+      return true;
     } catch (error) {
       logger.warning('⚠️ Email connection verification failed', {
         error: error.message,
+        code: error.code,
+        command: error.command,
         note: 'Emails may not be sent. Check credentials in .env'
       });
+      return false;
     }
   }
 
@@ -124,12 +141,26 @@ class EmailService {
       logger.error('❌ Failed to send email', {
         feedbackId,
         error: error.message,
-        code: error.code,
-        command: error.command,
-        duration: `${duration}ms`
+        errorCode: error.code,
+        errorCommand: error.command,
+        errorResponse: error.response,
+        errorResponseCode: error.responseCode,
+        duration: `${duration}ms`,
+        stack: error.stack
       });
 
-      throw new Error('Failed to send feedback email. Please try again later.');
+      // More specific error messages
+      let errorMessage = 'Failed to send feedback email. Please try again later.';
+
+      if (error.code === 'EAUTH') {
+        errorMessage = 'Email authentication failed. Please check your email credentials.';
+      } else if (error.code === 'ECONNECTION' || error.code === 'ETIMEDOUT') {
+        errorMessage = 'Cannot connect to email server. Please check your internet connection.';
+      } else if (error.responseCode === 535) {
+        errorMessage = 'Invalid email credentials. Please verify your App Password.';
+      }
+
+      throw new Error(errorMessage);
     }
   }
 

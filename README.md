@@ -18,6 +18,12 @@ This project includes **comprehensive logging and instrumentation** to help you 
 - [ARCHITECTURE_FLOW.md](./ARCHITECTURE_FLOW.md) - Visual diagrams of data flow and memory states
 - [TESTING_GUIDE.md](./TESTING_GUIDE.md) - Test scenarios to see the logs in action
 
+**🐳 DevOps & Deployment**:
+- [DEPLOYMENT_READY.md](./DEPLOYMENT_READY.md) - ⭐ Ready to deploy? Start here!
+- [DEVOPS_GUIDE.md](./DEVOPS_GUIDE.md) - Learn DevOps concepts from scratch
+- [DOCKER_EXPLAINED.md](./DOCKER_EXPLAINED.md) - Visual Docker guide
+- [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) - Step-by-step deployment to free platforms
+
 ## Features
 
 - **Multiple File Upload**: Upload up to 10 files simultaneously (PDF and CSV formats)
